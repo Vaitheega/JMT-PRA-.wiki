@@ -6,6 +6,13 @@ Identifying the genetic cause of autosomal recessive inherited retinal degenerat
  
 This repository documents a 10 hp research training project in bioinformatics. The aim is to gain practical experience in whole-genome sequencing analysis and candidate variant filtering.
 
+## Research Question 
+Which genetic variant is responsible for autosomal recessive inherited retinal degeneration (PRA) in Swedish Elkhounds (Jämthund)?
+
+## Hypothesis
+
+All three affected Swedish Elkhounds share the same recessive disease-causing variant, so they will be homozygous for it, while the parents and unaffected dogs will not.
+
 ## Data
  
 Illumina short-read sequencing data from 108 dogs of various breeds, including:
@@ -23,6 +30,19 @@ Illumina short-read sequencing data from 108 dogs of various breeds, including:
 5. Variant-by-sample genotype matrix
 6. Candidate variant filtering (assuming all three affected dogs share the same recessive variant)
 7. Supervised candidate review and read inspection
+
+
+| Step | Tool | Output |
+|---|---|---|
+| 1. Read QC | FastQC, MultiQC | QC reports |
+| 2. Alignment | BWA-MEM2, samtools | Sorted BAM |
+| 3. Duplicate marking | GATK MarkDuplicates | Deduplicated BAM |
+| 4. Per-sample calling | GATK HaplotypeCaller | One GVCF per dog |
+| 5. Joint genotyping | GATK GenomicsDBImport, GenotypeGVCFs | Cohort VCF |
+| 6. Variant filtering | GATK, bcftools | Filtered VCF |
+| 7. Genotype matrix | bcftools query | Variant-by-sample table |
+| 8. Candidate filtering | bcftools / script | Candidate variants |
+| 9. Read inspection | IGV | Visual confirmation |
 
 ## Tools
  
@@ -51,3 +71,8 @@ In progress.
 ├── results/     # Output tables and candidate variants
 ├── docs/        # Literature notes and meeting notes
 └── README.md
+
+
+Acknowledgements
+
+Research Training conducted at the Swedish University of Agricultural Sciences (SLU), under the supervision of Suvi Mäkeläinen.
